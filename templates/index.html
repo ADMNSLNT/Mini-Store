@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>Cafeteria</h1>
+          <div class="kicker">Tu despertar a solo un click</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn ghost" href="{{ url_for('new') }}">Crear producto</a>
+        <a class="btn" href="{{ url_for('index') }}">Ver tienda</a>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right:8px">
+          <path d="M21 21l-4.35-4.35" stroke="#9AA4B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="11" cy="11" r="6" stroke="#9AA4B2" stroke-width="1.5"/>
+        </svg>
+        <input type="text" id="search-bar" placeholder="Buscar productos..." onkeyup="searchProducts()" />
+      </div>
+    </div>
+
+    <section class="grid">
+      {% for p in products %}
+      <article class="card">
+        <div class="product-media">
+          {% if p.image_url %}
+            <img src="{{ p.image_url }}" alt="{{ p.name }}">
+          {% else %}
+            <div class="placeholder">Sin imagen</div>
+          {% endif %}
+        </div>
+
+        <div>
+          <h3>{{ p.name }}</h3>
+          <div class="meta">
+            <div class="price">${{ p.price }}</div>
+            <div class="actions">
+              <button class="btn small buy-btn" data-product-name="{{ p.name }}" data-product-price="{{ p.price }}">Comprar</button>
+              <a class="btn small tertiary" href="{{ url_for('edit', product_id=p.id) }}">Editar</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    <footer class="footer">
+      &copy; {{ (2025) }} Demo
+    </footer>
+  </div>
+
+  <div id="buy-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Comprar Producto</h2>
+    <p id="product-info"></p>
+    <label for="quantity">Cantidad:</label>
+    <input type="number" id="quantity" value="1" min="1" style="width:60px">
+    <button id="confirm-buy" class="btn">Confirmar</button>
+  </div>
+</div>
+
+</body>
+<script>
+function searchProducts() {
+  const input = document.getElementById('search-bar');
+  const filter = input.value.toLowerCase();
+  const cards = document.querySelectorAll('.grid .card');
+
+  cards.forEach(card => {
+    const productName = card.querySelector('h3').textContent.toLowerCase();
+    if (productName.includes(filter)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+const modal = document.getElementById("buy-modal");
+const productInfo = document.getElementById("product-info");
+const closeBtn = document.querySelector(".close");
+const confirmBtn = document.getElementById("confirm-buy");
+
+document.querySelectorAll(".buy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const name = btn.dataset.productName;
+    const price = btn.dataset.productPrice;
+    productInfo.textContent = `${name} - $${price}`;
+    modal.style.display = "block";
+  });
+});
+
+closeBtn.onclick = () => modal.style.display = "none";
+window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+// Confirmar compra
+confirmBtn.onclick = () => {
+  const quantity = document.getElementById("quantity").value;
+  alert(`Has comprado ${quantity} unidad(es) de ${productInfo.textContent}`);
+  modal.style.display = "none";
+};
+</script>
+
+</html>

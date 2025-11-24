@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Editar producto</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>Editar producto</h1>
+          <div class="kicker">Actualiza los datos del artículo</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="{{ url_for('index') }}">Volver a tienda</a>
+      </div>
+    </header>
+
+    <div class="form" role="form" aria-labelledby="form-title">
+      <!-- Formulario de actualización -->
+      <form action="{{ url_for('update', product_id=product.id) }}" method="POST" enctype="multipart/form-data">
+        <div class="input">
+          <label for="name">Nombre</label>
+          <input id="name" name="name" type="text" value="{{ product.name }}" required>
+        </div>
+
+        <div class="input">
+          <label for="price">Precio (MXN)</label>
+          <input id="price" name="price" type="number" step="1" value="{{ product.price }}" required>
+        </div>
+
+        <div class="input">
+          <label for="image">Imagen (opcional)</label>
+          <input id="image" name="image" type="file" accept="image/*">
+          {% if product.image_url %}
+            <p>Imagen actual:</p>
+            <img src="{{ product.image_url }}" width="100" alt="Imagen del producto {{ product.name }}">
+          {% endif %}
+        </div>
+
+        <div class="submit">
+          <button class="btn" type="submit">Actualizar producto</button>
+        </div>
+      </form>
+
+      <form action="{{ url_for('delete', product_id=product.id) }}" method="POST" onsubmit="return confirm('¿Estás seguro de eliminar este producto?');" style="margin-top: 1rem;">
+        <button type="submit" class="btn danger">Eliminar producto</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0f6cff;
+  --accent-2: #0b57d0;
+  --success: #10b981;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(15,20,40,0.08);
+  --glass: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0f172a;background:linear-gradient(180deg,var(--bg),#eef2f7);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1100px;margin:36px auto;padding:0 20px}
+
+.header{
+  display:flex;align-items:center;justify-content:space-between;padding:18px 0;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+}
+.logo{
+  width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)
+}
+.brand h1{font-size:20px;margin:0}
+.header .actions{display:flex;gap:12px;align-items:center}
+.btn{
+  background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(11,87,208,0.12);
+}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(15,108,255,0.12);box-shadow:none}
+
+/* Search / filter row */
+.topbar{display:flex;gap:16px;align-items:center;margin:18px 0}
+.search{
+  flex:1;display:flex;align-items:center;background:var(--card);padding:10px;border-radius:10px;box-shadow:var(--shadow)
+}
+.search input{border:0;outline:none;font-size:15px;padding:6px 8px;background:transparent;width:100%}
+.filter{display:flex;gap:8px}
+
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;
+}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+}
+.product-media{height:160px;border-radius:10px;overflow:hidden;background:#f3f5f9;display:flex;align-items:center;justify-content:center}
+.product-media img{max-width:100%;max-height:100%;object-fit:cover;display:block}
+.card h3{margin:0;font-size:16px}
+.price{font-weight:700;color:#0f172a}
+.card .meta{display:flex;justify-content:space-between;align-items:center}
+
+.card .actions{display:flex;gap:8px}
+.btn.small{padding:8px 10px;font-size:14px;border-radius:8px}
+.btn.tertiary{background:transparent;border:1px solid #e6eefc;color:var(--accent)}
+
+.form{
+  background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);max-width:700px;margin-top:18px;
+}
+.input{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.input label{font-size:14px;color:var(--muted)}
+.input input[type="text"], .input input[type="number"], .input textarea{
+  padding:10px;border-radius:10px;border:1px solid #e6eef7;background:#fbfdff;outline:none;font-size:14px
+}
+.input input[type="file"]{padding:6px}
+.form .submit {
+    display: flex;
+    justify-content: space-between; /* Actualizar a la izquierda, Eliminar a la derecha */
+    margin-top: 10px;
+}
+
+/* Footer */
+.footer{text-align:center;color:var(--muted);font-size:14px;margin:40px 0}
+
+/* Tiny utilities */
+.kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.center{display:flex;align-items:center;justify-content:center}
+.badge{background:#eef7ff;color:var(--accent);padding:6px 8px;border-radius:8px;font-weight:600;font-size:13px}
+
+/* product placeholder */
+.placeholder{color:#9aa4b2;font-size:13px}
+
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.btn.danger {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

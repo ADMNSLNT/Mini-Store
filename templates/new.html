@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agregar producto</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div><h1>Nuevo producto</h1><div class="kicker">Agregar artículo</div></div>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="{{ url_for('index') }}">Volver a tienda</a>
+      </div>
+    </header>
+
+    <div class="form" role="form" aria-labelledby="form-title">
+      <form action="{{ url_for('add') }}" method="POST" enctype="multipart/form-data">
+        <div class="input">
+          <label for="name">Nombre</label>
+          <input id="name" name="name" type="text" placeholder="Ej: Taza de café" required>
+        </div>
+
+        <div class="input">
+          <label for="price">Precio (MXN)</label>
+          <input id="price" name="price" type="number" step="1" placeholder="0.00" required>
+        </div>
+
+        <div class="input">
+          <label for="image">Imagen</label>
+          <input id="image" name="image" type="file" accept="image/*">
+        </div>
+
+        <div class="submit">
+          <button class="btn" type="submit">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+
+    <footer class="footer">
+      &copy; {{ (2025) }} Mini Store — Demo
+    </footer>
+  </div>
+</body>
+</html>
